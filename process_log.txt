@@ -1,0 +1,215 @@
+AI-Assisted Development Log
+
+Art Collection Explorer with Favorites - CSCI 571 Final Assignment
+Student Name: Boyang Mu
+Date: 5/7/2026
+
+=================================================================================
+SESSION 1: Backend API & Express Setup
+=================================================================================
+
+PROMPT 1:
+"Help me build a Node.js Express backend that proxies Met Museum and Harvard Art APIs."
+
+AI RESPONSE SUMMARY:
+
+Provided Express server structure
+Explained how to create routes like /api/search and /api/artwork/:id
+Suggested using node-fetch for API calls
+Explained how to normalize data from different APIs
+
+WHAT I LEARNED:
+
+Express can act as a backend proxy to hide API keys
+Different APIs return different formats and need normalization
+REST endpoints should return consistent structured data
+
+ISSUE ENCOUNTERED:
+
+Met API returns only IDs and requires additional requests
+
+HOW I FIXED IT:
+
+Implemented loop to fetch details for each object ID
+Standardized response format for frontend use
+=================================================================================
+SESSION 2: Frontend Search & Rendering
+=================================================================================
+
+PROMPT 2:
+"How do I implement search results with pagination using vanilla JavaScript?"
+
+AI RESPONSE SUMMARY:
+
+Suggested using async/await with fetch
+Explained rendering cards dynamically
+Provided pagination logic (page, totalPages)
+
+WHAT I LEARNED:
+
+Frontend state must track page number and filters
+Dynamic rendering avoids page reloads
+Pagination should be handled server-side
+
+ISSUE ENCOUNTERED:
+
+Results did not update correctly when changing filters
+
+HOW I FIXED IT:
+
+Centralized state object (state)
+Re-triggered search when filters changed
+=================================================================================
+SESSION 3: Detail View & Tabs
+=================================================================================
+
+PROMPT 3:
+"How do I implement a tabbed detail view with Bootstrap?"
+
+AI RESPONSE SUMMARY:
+
+Suggested Bootstrap tabs with data-bs-toggle="tab"
+Explained separating Overview, Biography, Related, and Location tabs
+Showed how to dynamically load content
+
+WHAT I LEARNED:
+
+Bootstrap tabs require proper structure and IDs
+Tabs can load content lazily (after click)
+UI separation improves readability
+
+ISSUE ENCOUNTERED:
+
+Map did not render correctly when tab was hidden
+
+HOW I FIXED IT:
+
+Used shown.bs.tab event to trigger map rendering
+=================================================================================
+SESSION 4: Favorites System
+=================================================================================
+
+PROMPT 4:
+"How do I implement favorites using localStorage?"
+
+AI RESPONSE SUMMARY:
+
+Suggested storing array in localStorage
+Provided add/remove/exists functions
+Recommended using unique identifiers
+
+WHAT I LEARNED:
+
+localStorage persists data across sessions
+Data must be serialized using JSON
+UI must reflect state changes
+
+ISSUE ENCOUNTERED:
+
+Clicking "Add to Favorites" did not allow removal
+
+HOW I FIXED IT:
+
+Implemented toggle function
+Updated button text and style dynamically
+=================================================================================
+SESSION 5: UI/UX Improvements
+=================================================================================
+
+PROMPT 5:
+"How do I improve UI to match assignment requirements?"
+
+AI RESPONSE SUMMARY:
+
+Suggested adding result count display
+Recommended badge styling for MET and HARVARD
+Explained responsive layout using Bootstrap grid
+
+WHAT I LEARNED:
+
+Small UI details improve usability and grading
+Bootstrap provides responsive utilities
+Consistent styling improves readability
+
+ISSUE ENCOUNTERED:
+
+No result count displayed
+Source badges looked incorrect
+
+HOW I FIXED IT:
+
+Added ${total} results found section
+Styled badges with bg-danger (MET) and bg-success (HARVARD)
+=================================================================================
+SESSION 6: Mobile Responsiveness
+=================================================================================
+
+PROMPT 6:
+"Make navbar responsive with hamburger menu."
+
+AI RESPONSE SUMMARY:
+
+Suggested using navbar-expand-lg
+Added navbar-toggler and collapse behavior
+Explained Bootstrap JS dependency
+
+WHAT I LEARNED:
+
+Responsive design requires proper Bootstrap classes
+Navbar collapses automatically at smaller breakpoints
+
+HOW I FIXED IT:
+
+Updated navbar HTML
+Verified behavior on mobile screen
+=================================================================================
+SESSION 7: Deployment & Debugging (Cloud Run)
+=================================================================================
+
+PROMPT 7:
+"Why is my Cloud Run deployment failing?"
+
+AI RESPONSE SUMMARY:
+
+Identified missing dependencies (express not installed)
+Explained difference between npm ci and npm install
+Suggested fixing Dockerfile
+
+WHAT I LEARNED:
+
+Cloud Run requires container to start successfully
+package-lock.json must match dependencies
+Logs are critical for debugging
+
+ISSUE ENCOUNTERED:
+
+Container failed to start
+Module not found error
+
+HOW I FIXED IT:
+
+Regenerated package-lock.json
+Switched to npm install --omit=dev
+Verified server runs locally before deploy
+=================================================================================
+REFLECTION
+=================================================================================
+
+Most valuable AI assistance:
+
+Debugging Cloud Run deployment issues
+Implementing favorites toggle logic
+Structuring Express backend and API integration
+Improving UI and responsiveness
+
+Technical concepts strengthened:
+
+Full-stack architecture with API proxy
+REST API aggregation and normalization
+Client-side state management
+localStorage usage for persistence
+Responsive UI design with Bootstrap
+Cloud deployment with Docker and Cloud Run
+
+Time spent: ~8–10 hours
+AI tools used: ChatGPT
